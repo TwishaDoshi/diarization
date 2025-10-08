@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Audio{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        {% if transcript_lines %}
+            <h2 class="text-center">Transcribed Audio: {{ audio_filename }}</h2>
+        {% else %}
+            <h2 class="text-center">Upload Audio</h2>
+        {% endif %}
+
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        {% if not transcript_lines %}
+        <form method="post" enctype="multipart/form-data" class="p-4 shadow-sm bg-white rounded">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary w-100">Upload & Process</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+{% if transcript_lines %}
+    <div class="mt-4">
+        <h3>Transcription</h3>
+        <div class="border p-3 bg-light rounded">
+            {% for line in transcript_lines %}
+                <p>{{ line }}</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+
+{% endblock %}

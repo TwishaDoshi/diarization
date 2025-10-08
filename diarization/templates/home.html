@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Meeting Summarizer{% endblock %}
+
+{% block content %}
+<style>
+    /* Center the content */
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 80vh;
+        text-align: center;
+    }
+
+    /* Button Styling */
+    .btn-primary {
+        background: #007bff;
+        border: none;
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 8px;
+        transition: 0.3s;
+        color: white;
+        font-weight: bold;
+    }
+
+    .btn-primary:hover {
+        background: #0056b3;
+    }
+</style>
+
+<div class="hero">
+    <h1 class="lead">Upload and analyze your audio with speaker diarization and transcription.  </h1>
+    <p></p>
+    <p></p>
+    <a href="{% url 'upload_audio' %}" class="btn btn-primary">Get Started</a>
+</div>
+{% endblock %}
